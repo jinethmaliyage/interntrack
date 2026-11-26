@@ -81,6 +81,18 @@
                                         <dd class="font-medium text-ink">{{ $application->interview_date->format('d M Y') }}</dd>
                                     </div>
                                 @endif
+                                @if ($application->follow_up_date)
+                                    @php
+                                        $overdue = in_array($application->status, ['applied', 'interview'])
+                                            && $application->follow_up_date->lt(today());
+                                    @endphp
+                                    <div class="flex justify-between">
+                                        <dt>Follow up</dt>
+                                        <dd class="font-medium {{ $overdue ? 'text-rose-600' : 'text-ink' }}">
+                                            {{ $application->follow_up_date->format('d M Y') }}
+                                        </dd>
+                                    </div>
+                                @endif
                             </dl>
 
                             <form action="{{ route('applications.status', $application) }}" method="POST"

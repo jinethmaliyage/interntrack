@@ -24,10 +24,18 @@ Route::get('/dashboard', function () {
         ->sortBy('interview_date')
         ->take(5);
 
+    $followUps = $applications
+        ->filter(fn ($a) => $a->follow_up_date
+            && in_array($a->status, ['applied', 'interview'])
+            && $a->follow_up_date->lte(today()->addDays(7)))
+        ->sortBy('follow_up_date')
+        ->take(5);
+
     return view('dashboard', [
         'total' => $applications->count(),
         'counts' => $counts,
         'upcoming' => $upcoming,
+        'followUps' => $followUps,
     ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
 

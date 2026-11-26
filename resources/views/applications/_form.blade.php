@@ -50,20 +50,30 @@
         @error('status') <p class="mt-1 text-sm text-rose-600">{{ $message }}</p> @enderror
     </div>
 
-    <div>
-        <label for="applied_date" class="{{ $labelClass }}">Applied on</label>
-        <input id="applied_date" name="applied_date" type="date" required
-               value="{{ old('applied_date', $app?->applied_date?->format('Y-m-d') ?? now()->format('Y-m-d')) }}"
-               class="{{ $inputClass }}">
-        @error('applied_date') <p class="mt-1 text-sm text-rose-600">{{ $message }}</p> @enderror
-    </div>
+    <div class="grid gap-6 sm:col-span-2 sm:grid-cols-3">
+        <div>
+            <label for="applied_date" class="{{ $labelClass }}">Applied on</label>
+            <input id="applied_date" name="applied_date" type="date" required
+                   value="{{ old('applied_date', $app?->applied_date?->format('Y-m-d') ?? now()->format('Y-m-d')) }}"
+                   class="{{ $inputClass }}">
+            @error('applied_date') <p class="mt-1 text-sm text-rose-600">{{ $message }}</p> @enderror
+        </div>
 
-    <div>
-        <label for="interview_date" class="{{ $labelClass }}">Interview date <span class="font-normal text-ink-soft">(optional)</span></label>
-        <input id="interview_date" name="interview_date" type="date"
-               value="{{ old('interview_date', $app?->interview_date?->format('Y-m-d')) }}"
-               class="{{ $inputClass }}">
-        @error('interview_date') <p class="mt-1 text-sm text-rose-600">{{ $message }}</p> @enderror
+        <div>
+            <label for="interview_date" class="{{ $labelClass }}">Interview <span class="font-normal text-ink-soft">(optional)</span></label>
+            <input id="interview_date" name="interview_date" type="date"
+                   value="{{ old('interview_date', $app?->interview_date?->format('Y-m-d')) }}"
+                   class="{{ $inputClass }}">
+            @error('interview_date') <p class="mt-1 text-sm text-rose-600">{{ $message }}</p> @enderror
+        </div>
+
+        <div>
+            <label for="follow_up_date" class="{{ $labelClass }}">Follow up <span class="font-normal text-ink-soft">(optional)</span></label>
+            <input id="follow_up_date" name="follow_up_date" type="date"
+                   value="{{ old('follow_up_date', $app?->follow_up_date?->format('Y-m-d')) }}"
+                   class="{{ $inputClass }}">
+            @error('follow_up_date') <p class="mt-1 text-sm text-rose-600">{{ $message }}</p> @enderror
+        </div>
     </div>
 
     <div class="sm:col-span-2">

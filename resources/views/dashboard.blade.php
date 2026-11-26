@@ -90,4 +90,45 @@
             </ul>
         </section>
     </div>
+
+    <!-- Follow-ups due -->
+    <section class="mt-6 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200/70">
+        <h2 class="font-display text-lg font-bold">Follow-ups due</h2>
+        <p class="mt-1 text-sm text-ink-soft">Applications to follow up on within the next 7 days.</p>
+
+        <ul class="mt-4 divide-y divide-gray-100">
+            @forelse ($followUps as $application)
+                @php
+                    $days = (int) today()->diffInDays($application->follow_up_date, false);
+                @endphp
+                <li class="flex items-center justify-between gap-4 py-3">
+                    <div class="min-w-0">
+                        <p class="truncate font-semibold">{{ $application->company }}</p>
+                        <p class="truncate text-sm text-ink-soft">{{ $application->position }}</p>
+                    </div>
+
+                    <div class="flex shrink-0 items-center gap-4">
+                        @if ($days < 0)
+                            <span class="rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">
+                                Overdue by {{ abs($days) }} {{ abs($days) === 1 ? 'day' : 'days' }}
+                            </span>
+                        @elseif ($days === 0)
+                            <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">Due today</span>
+                        @else
+                            <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-ink-soft">
+                                In {{ $days }} {{ $days === 1 ? 'day' : 'days' }}
+                            </span>
+                        @endif
+
+                        <a href="{{ route('applications.edit', $application) }}"
+                           class="text-sm font-medium text-brand-600 hover:text-brand-700">Open</a>
+                    </div>
+                </li>
+            @empty
+                <li class="py-3 text-sm text-ink-soft">
+                    Nothing to follow up on right now. Set a follow-up date on an application and it will appear here.
+                </li>
+            @endforelse
+        </ul>
+    </section>
 </x-app-layout>

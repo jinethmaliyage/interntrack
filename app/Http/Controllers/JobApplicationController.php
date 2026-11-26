@@ -93,6 +93,7 @@ class JobApplicationController extends Controller
             'status' => 'required|in:' . implode(',', $this->statuses),
             'applied_date' => 'required|date',
             'interview_date' => 'nullable|date',
+            'follow_up_date' => 'nullable|date',
             'notes' => 'nullable|string',
         ]);
     }

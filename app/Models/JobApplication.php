@@ -18,12 +18,14 @@ class JobApplication extends Model
         'status',
         'applied_date',
         'interview_date',
+        'follow_up_date',
         'notes',
     ];
 
     protected $casts = [
         'applied_date' => 'date',
         'interview_date' => 'date',
+        'follow_up_date' => 'date',
     ];
 
     public function user(): BelongsTo
