@@ -1,3 +1,111 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+    --bg: 10 10 11;
+    --surface: 17 17 19;
+    --surface-2: 26 26 29;
+    --line: 255 255 255;
+    --fg: 250 250 250;
+    --muted: 161 161 170;
+    --accent: 61 187 132;
+    --on-accent: 4 33 15;
+
+    --pill-applied-bg: rgb(56 189 248 / 0.14);
+    --pill-applied-fg: #7dd3fc;
+    --pill-interview-bg: rgb(245 158 11 / 0.14);
+    --pill-interview-fg: #fcd34d;
+    --pill-offer-bg: rgb(61 187 132 / 0.16);
+    --pill-offer-fg: #6ee7b7;
+    --pill-rejected-bg: rgb(244 63 94 / 0.14);
+    --pill-rejected-fg: #fda4af;
+
+    color-scheme: dark;
+}
+
+:root.light {
+    --bg: 247 248 247;
+    --surface: 255 255 255;
+    --surface-2: 238 241 239;
+    --line: 0 0 0;
+    --fg: 11 11 12;
+    --muted: 95 99 104;
+    --accent: 23 137 90;
+    --on-accent: 255 255 255;
+
+    --pill-applied-bg: #e0f2fe;
+    --pill-applied-fg: #075985;
+    --pill-interview-bg: #fef3c7;
+    --pill-interview-fg: #92400e;
+    --pill-offer-bg: #dcfce7;
+    --pill-offer-fg: #166534;
+    --pill-rejected-bg: #ffe4e6;
+    --pill-rejected-fg: #9f1239;
+
+    color-scheme: light;
+}
+
+@layer base {
+    body {
+        @apply bg-page text-fg;
+        background-image:
+            linear-gradient(rgb(var(--line) / 0.035) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(var(--line) / 0.035) 1px, transparent 1px);
+        background-size: 48px 48px;
+    }
+}
+
+@layer components {
+    .input {
+        @apply block w-full rounded-xl border border-line/15 bg-surface text-sm text-fg placeholder-muted shadow-none focus:border-accent focus:ring-1 focus:ring-accent;
+    }
+
+    .card {
+        @apply rounded-2xl border border-line/10 bg-surface p-5;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-page;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center rounded-xl border border-line/15 px-4 py-2.5 text-sm font-medium text-muted transition hover:bg-surface hover:text-fg;
+    }
+
+    .pill {
+        @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium;
+    }
+
+    .pill-applied { background: var(--pill-applied-bg); color: var(--pill-applied-fg); }
+    .pill-interview { background: var(--pill-interview-bg); color: var(--pill-interview-fg); }
+    .pill-offer { background: var(--pill-offer-bg); color: var(--pill-offer-fg); }
+    .pill-rejected { background: var(--pill-rejected-bg); color: var(--pill-rejected-fg); }
+}
+
+.stage-opt {
+    display: inline-flex;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgb(var(--muted));
+    transition: color 0.15s, background-color 0.15s;
+}
+
+.stage-opt:hover { color: rgb(var(--fg)); }
+
+input:checked + .stage-applied { background: var(--pill-applied-bg); color: var(--pill-applied-fg); }
+input:checked + .stage-interview { background: var(--pill-interview-bg); color: var(--pill-interview-fg); }
+input:checked + .stage-offer { background: var(--pill-offer-bg); color: var(--pill-offer-fg); }
+input:checked + .stage-rejected { background: var(--pill-rejected-bg); color: var(--pill-rejected-fg); }
+
+input:focus-visible + .stage-opt { outline: 2px solid rgb(var(--accent)); }
+[x-cloak] { display: none !important; }
+
+.chip {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-medium;
+}
