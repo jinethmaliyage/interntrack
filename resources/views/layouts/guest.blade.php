@@ -7,50 +7,66 @@
 
     <title>{{ config('app.name', 'InternTrack') }}</title>
 
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'light') {
+                    document.documentElement.classList.add('light');
+                }
+            } catch (e) {}
+        })();
+
+        function toggleTheme() {
+            var light = document.documentElement.classList.toggle('light');
+            try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+            return light;
+        }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="font-sans antialiased bg-paper text-ink">
-    <div class="min-h-screen lg:grid lg:grid-cols-2">
+<body class="font-sans antialiased">
+    <div class="flex min-h-screen flex-col">
 
-        <!-- Brand panel (desktop only) -->
-        <div class="hidden lg:flex flex-col justify-between bg-brand-900 p-12 text-white">
-            <a href="/" class="flex items-center gap-2">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white font-display font-bold text-brand-700">I</span>
-                <span class="font-display text-xl font-bold">InternTrack</span>
+        <header class="flex items-center justify-between border-b border-line/10 px-4 py-3 sm:px-8">
+            <a href="/" class="flex items-center gap-3">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-accent font-display text-lg font-bold text-accent-fg">I</span>
+                <span class="font-display text-xl font-bold tracking-tight">InternTrack</span>
             </a>
 
-            <div>
-                <h2 class="max-w-md font-display text-4xl font-bold leading-tight tracking-tight">
-                    Know where every internship application stands.
-                </h2>
-                <ul class="mt-8 space-y-3 text-brand-100">
-                    <li class="flex items-center gap-3"><span class="h-2.5 w-2.5 rounded-full bg-blue-400"></span> Applied</li>
-                    <li class="flex items-center gap-3"><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span> Interview</li>
-                    <li class="flex items-center gap-3"><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span> Offer</li>
-                    <li class="flex items-center gap-3"><span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span> Rejected</li>
-                </ul>
+            <div class="flex items-center gap-2">
+                <button type="button" x-data="{ light: document.documentElement.classList.contains('light') }"
+                        @click="light = toggleTheme()"
+                        class="flex h-9 w-9 items-center justify-center rounded-full border border-line/15 bg-surface text-fg transition hover:bg-raised"
+                        aria-label="Toggle theme">
+                    <svg x-show="!light" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="4" />
+                        <path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                    </svg>
+                    <svg x-show="light" x-cloak class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                    </svg>
+                </button>
+
+                @if (request()->routeIs('login'))
+                    @if (Route::has('register'))
+                        <a href="{{ route('register') }}" class="btn-primary !py-2">Register</a>
+                    @endif
+                @else
+                    <a href="{{ route('login') }}" class="btn-primary !py-2">Log in</a>
+                @endif
             </div>
+        </header>
 
-            <p class="text-sm text-brand-200">Track applications, interviews, and offers in one place.</p>
-        </div>
-
-        <!-- Form side -->
-        <div class="flex min-h-screen items-center justify-center px-6 py-12 lg:min-h-0">
-            <div class="w-full max-w-md">
-                <a href="/" class="mb-8 flex items-center gap-2 lg:hidden">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 font-display font-bold text-white">I</span>
-                    <span class="font-display text-xl font-bold">InternTrack</span>
-                </a>
-
-                <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200/70 sm:p-8">
-                    {{ $slot }}
-                </div>
+        <main class="flex flex-1 items-center justify-center px-4 py-10">
+            <div class="w-full max-w-sm animate-fade-up rounded-2xl border border-line/10 bg-surface p-6 sm:p-8">
+                {{ $slot }}
             </div>
-        </div>
+        </main>
     </div>
 </body>
 </html>
