@@ -150,7 +150,7 @@ class JobApplicationTest extends TestCase
         $this->actingAs($user)
             ->get('/dashboard')
             ->assertSee('Late Company')
-            ->assertSee('Overdue by 2 days');
+            ->assertSee('Overdue 2 days');
     }
 
     public function test_follow_up_more_than_a_week_away_is_hidden(): void
